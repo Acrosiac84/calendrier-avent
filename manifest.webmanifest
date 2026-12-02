@@ -1,0 +1,12 @@
+{
+  "name": "Calendrier de l’Avent",
+  "short_name": "Calendrier",
+  "lang": "fr",
+  "display": "browser",
+  "background_color": "#ffe8ef",
+  "theme_color": "#ffe8ef",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

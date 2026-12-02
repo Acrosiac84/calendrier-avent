@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 'unsafe-inline' pour les styles seulement : style="--…" des cases et <style> des mécaniques d'ouverture.
+       Pas de upgrade-insecure-requests : WebKit l'applique à http://localhost (serveur des tests). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://kacaxnvhwssicbrjrzhz.supabase.co; media-src 'self' https://kacaxnvhwssicbrjrzhz.supabase.co; connect-src 'self' https://kacaxnvhwssicbrjrzhz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Coulisses du calendrier</title>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <section id="login" class="card card--washi login" hidden>
+      <h1>Coulisses du calendrier</h1>
+      <form id="login-form" class="stack" novalidate>
+        <label class="field"><span>E-mail</span>
+          <input id="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" required></label>
+        <label class="field"><span>Mot de passe</span>
+          <input id="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button class="btn" type="submit" id="login-btn">Entrer</button>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <header class="bar">
+        <h1>Coulisses du calendrier</h1>
+        <button class="btn btn--soft" type="button" id="logout">Se déconnecter</button>
+      </header>
+      <p id="load-error" class="error" role="alert" hidden></p>
+      <div class="layout">
+        <nav aria-label="Les 24 jours"><ol id="days" class="days"></ol></nav>
+        <section id="editor" class="card editor" aria-live="polite" hidden></section>
+      </div>
+    </section>
+    <p id="boot" class="boot" role="status">Un instant...</p>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script defer src="vendor/supabase-2.119.0.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

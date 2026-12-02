@@ -1,0 +1,206 @@
+/* Fondations du calendrier : carnet de stickers kawaii.
+   Les couleurs ne viennent que de --bg --surface --accent --ink --soft, que la page du jour
+   surcharge sur <body> (themeFor(day).palette). Ne pas déclarer de variable dérivée de ces
+   couleurs dans :root : elle y serait figée avec la palette par défaut. */
+
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Mochiy+Pop+One&display=swap');
+
+:root {
+  /* Palette par défaut : « fraise », celle du jour 1. */
+  --bg: #ffe8ef;
+  --surface: #fffafb;
+  --accent: #ff9eb9;
+  --ink: #5c2a3a;
+  --soft: #ffd0de;
+
+  --font-title: 'Mochiy Pop One', 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3rem;
+  --text-xl: 1.65rem;
+  --text-2xl: clamp(1.9rem, 1.3rem + 2.6vw, 2.7rem);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --line: 2.5px; /* trait de coloriage des contours */
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, video { display: block; max-width: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* grain de papier + pois de couleur douce */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(var(--soft) 2.6px, transparent 3.2px),
+    radial-gradient(var(--soft) 2.6px, transparent 3.2px);
+  background-size: 180px 180px, 30px 30px, 30px 30px;
+  background-position: 0 0, 0 0, 15px 15px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+p { margin: 0 0 var(--space-3); }
+
+::selection { background: var(--accent); color: var(--ink); }
+
+/* Focus clavier : une couture en pointillés, comme sur une peluche. */
+:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+
+/* Liseré blanc découpé des stickers, à poser sur le conteneur d'un SVG de stickers.js. */
+.sticker {
+  filter:
+    drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff)
+    drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)
+    drop-shadow(0 3px 2px color-mix(in srgb, var(--ink) 28%, transparent));
+}
+
+/* Bouton bonbon : contour de coloriage, ombre pleine qui s'écrase à l'appui. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.65em 1.5em 0.7em;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 55%);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--ink);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 180ms var(--ease-pop), box-shadow 180ms var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px) rotate(-1.5deg); }
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn:disabled, .btn[aria-busy='true'] { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: 0 4px 0 var(--ink); }
+.btn--soft { background-color: var(--surface); }
+
+/* Carte : feuille de papier posée sur la page. */
+.card {
+  position: relative;
+  padding: var(--space-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+}
+/* Bout de masking tape en haut de la carte. */
+.card--washi::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 104px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(-45deg,
+    color-mix(in srgb, var(--accent) 85%, transparent) 0 8px,
+    color-mix(in srgb, var(--accent) 55%, transparent) 8px 16px);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+}
+
+/* Champ : <label class="field"><span>Intitulé</span><input …></label> */
+.field { display: grid; gap: var(--space-2); }
+.field > span { font-weight: 800; font-size: var(--text-sm); }
+.field input, .field textarea, .field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7em 1em;
+  border: 2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1rem); /* sous 16 px, Safari iPhone zoome sur le champ */
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.field textarea { min-height: 6.5em; resize: vertical; }
+.field :is(input, textarea, select)::placeholder { color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.field :is(input, textarea, select):focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* Petit message en bas d'écran (role="status" côté HTML). */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  z-index: 10;
+  width: max-content;
+  max-width: min(90vw, 26rem);
+  padding: 0.8em 1.3em;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--ink) 55%, transparent);
+  transform: translateX(-50%);
+  animation: toast-in 420ms var(--ease-pop);
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 1.2rem) scale(0.9); }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 'unsafe-inline' pour les styles seulement : style="--…" des cases et <style> des mécaniques d'ouverture.
+       Pas de upgrade-insecure-requests : WebKit l'applique à http://localhost (serveur des tests). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://kacaxnvhwssicbrjrzhz.supabase.co; media-src 'self' https://kacaxnvhwssicbrjrzhz.supabase.co; connect-src 'self' https://kacaxnvhwssicbrjrzhz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffe8ef">
+  <meta name="robots" content="noindex">
+  <title>Calendrier de l’Avent</title>
+  <!-- Manifeste sans start_url : WebKit prend alors l'URL de la page, #cle=… compris
+       (ApplicationManifestParser.cpp), car l'icône d'écran d'accueil n'a pas le stockage de Safari. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  <main id="app">
+    <section id="boot" class="boot" aria-live="polite">
+      <span class="boot__dot"></span><span class="boot__dot"></span><span class="boot__dot"></span>
+      <p>Le calendrier se réveille...</p>
+    </section>
+
+    <section id="login" class="login" hidden aria-labelledby="login-title">
+      <div class="login__mascot sticker" id="login-mascot"></div>
+      <form id="login-form" class="card card--washi login__card" novalidate>
+        <h1 id="login-title">Ton calendrier de l’Avent</h1>
+        <div id="login-nokey" hidden>
+          <p class="login__nokey">Ouvre le lien que je t’ai envoyé 💌</p>
+          <label class="field">
+            <span>Ou colle-le ici</span>
+            <input id="link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+                   autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="link-error">
+          </label>
+          <p id="link-error" class="login__error" role="alert"></p>
+          <button class="btn login__go" type="submit">Continuer</button>
+        </div>
+        <div id="login-fields">
+          <p>Tape ton code secret pour ouvrir la case du jour.</p>
+          <label class="field">
+            <span>Code secret</span>
+            <input id="code" name="code" type="password" inputmode="numeric" autocomplete="current-password"
+                   autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="6 chiffres"
+                   aria-describedby="login-error">
+          </label>
+          <p id="login-error" class="login__error" role="alert"></p>
+          <button class="btn login__go" type="submit">Entrer</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="calendar" class="calendar" hidden aria-labelledby="cal-title">
+      <header class="cal-head">
+        <span class="cal-head__month">décembre 2026</span>
+        <h1 id="cal-title"></h1>
+        <p id="cal-sub" class="cal-head__sub"></p>
+        <span class="cal-head__mascot sticker" id="cal-mascot"></span>
+      </header>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="surprise" class="surprise" hidden aria-labelledby="surprise-title"></section>
+
+    <section id="oops" class="oops" hidden>
+      <div class="card card--washi">
+        <div class="oops__mascot sticker" id="oops-mascot"></div>
+        <p id="oops-text"></p>
+        <button id="oops-retry" class="btn" type="button">Réessayer</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="stage" class="stage" hidden role="dialog" aria-modal="true"></div>
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <script defer src="vendor/supabase-2.119.0.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

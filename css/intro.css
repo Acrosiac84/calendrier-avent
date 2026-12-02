@@ -1,0 +1,110 @@
+/* Animation d'arrivée « pluie de stickers » (js/intro.js) : une couche au-dessus de toute la page,
+   retirée du DOM à la fin. Les mouvements sont posés par la Web Animations API (transform, opacity). */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  /* même papier que la page (couleurs du jour lues sur <body>) */
+  background-color: var(--bg);
+  background-image: inherit;
+  background-size: inherit;
+  background-position: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.intro__rain { position: absolute; inset: 0; }
+
+/* Halo de papier clair derrière le surnom, sous la pluie : les stickers passent devant sans pâlir. */
+.intro__glow {
+  --w: min(96vw, 560px);
+  position: absolute;
+  inset: 0 0 26%;
+  width: var(--w);
+  height: calc(var(--w) / 1.7);
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--surface) 92%, transparent) 40%, transparent);
+}
+
+.intro__s {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  transform-origin: 50% 100%; /* s'écrase sur le tas, pas en l'air */
+  will-change: transform; /* la couche est retirée à la fin : rien ne reste en mémoire */
+}
+.intro__s svg { width: 100%; height: 100%; }
+.intro .intro-accent { fill: var(--accent); }
+
+/* Le surnom, au milieu de l'espace laissé libre au-dessus du tas. */
+.intro__hello {
+  position: absolute;
+  inset: 0 0 26%;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-5);
+  pointer-events: none;
+}
+
+.intro__name {
+  --len: 6;
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  /* plus le surnom est long, plus la plume est fine : il tient sur une ligne d'iPhone */
+  font-size: min(4.8rem, 17vw, calc(118vw / var(--len)));
+  font-family: var(--font-title);
+  line-height: 1.15;
+  text-align: center;
+  color: var(--ink);
+}
+.intro__ink {
+  display: block;
+  padding: 0.12em 0.22em 0.2em;
+  overflow-wrap: anywhere;
+  /* liseré blanc de sticker (trait peint sous les lettres), puis une tranche pleine couleur du jour */
+  -webkit-text-stroke: 0.16em #fff;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--accent);
+  clip-path: inset(0 100% 0 0);
+}
+.intro__hello.is-shown .intro__ink { clip-path: none; }
+
+/* Le rail du crayon a la largeur du surnom : translateX(100 %) l'amène au bout du mot. */
+.intro__track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro__pen {
+  position: absolute;
+  left: -0.16em;
+  bottom: 0.1em;
+  width: 0.9em;
+  opacity: 0;
+}
+.intro__pen svg {
+  width: 100%;
+  transform-origin: 19% 81%; /* la mine */
+  animation: intro-scribble 150ms ease-in-out infinite alternate;
+}
+.intro__heart {
+  position: absolute;
+  right: -0.32em;
+  top: -0.28em;
+  width: 0.62em;
+  opacity: 0;
+}
+.intro__hello.is-shown .intro__heart { opacity: 1; }
+
+@keyframes intro-scribble {
+  to { transform: translate(1px, -3px) rotate(-7deg); }
+}
